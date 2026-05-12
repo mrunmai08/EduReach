@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduReach — Every Child Deserves a Tomorrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink-soft: #4a3f2f;
+    --parchment: #fdf8f1;
+    --parchment-dark: #f5ede0;
+    --warm: #c8773a;
+    --warm-light: #e8a96a;
+    --warm-pale: #fdf0e4;
+    --teal: #2d7a6e;
+    --teal-light: #5aab9d;
+    --teal-pale: #e8f5f3;
+    --gold: #b8921a;
+    --gold-pale: #fdf6e3;
+    --red-soft: #c0392b;
+    --text-body: #3d3222;
+    --border: rgba(26,18,8,0.1);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(253,248,241,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--warm); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--warm); }
+
+  .nav-donate {
+    background: var(--warm) !important;
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2px;
+  }
+
+  .nav-donate:hover { background: var(--ink) !important; color: white !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 6% 5% 8%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1.5px;
+    background: var(--warm);
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--warm);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--warm);
+    color: white;
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: border-color 0.25s, color 0.25s;
+  }
+
+  .btn-secondary:hover { border-color: var(--warm); color: var(--warm); }
+
+  .hero-right {
+    position: relative;
+    background: var(--parchment-dark);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-illustration {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+  }
+
+  /* SVG-based hero illustration */
+  .hero-stat-strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    color: white;
+    padding: 1.2rem 8%;
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--warm-light);
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* SHARED SECTION STYLES */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 5rem 5%;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1.5px;
+    background: var(--warm);
+    display: block;
+  }
+
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  /* PROBLEM SECTION */
+  #problem {
+    background: var(--ink);
+    color: white;
+  }
+
+  #problem .section-tag { color: var(--warm-light); }
+  #problem .section-tag::before { background: var(--warm-light); }
+  #problem .section-heading { color: white; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .problem-text p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .problem-quote {
+    border-left: 2px solid var(--warm);
+    padding-left: 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+    margin: 2rem 0;
+  }
+
+  .barriers-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .barrier-item {
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+  }
+
+  .barrier-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .barrier-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--warm-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .barrier-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* MISSION */
+  #mission {
+    background: var(--parchment);
+  }
+
+  .mission-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+
+  .mission-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .pillar-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--warm);
+    opacity: 0.4;
+    line-height: 1;
+    min-width: 2rem;
+  }
+
+  .pillar-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .pillar-content p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .mission-statement {
+    padding: 2.5rem;
+    background: var(--warm-pale);
+    border-left: 3px solid var(--warm);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .mission-statement blockquote {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* JOURNEY */
+  #journey {
+    background: var(--parchment-dark);
+    overflow: hidden;
+  }
+
+  .journey-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  .journey-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: relative;
+    gap: 0;
+  }
+
+  .journey-steps::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .journey-step {
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+  }
+
+  .step-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-circle svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .step-1 { background: #fde8d8; }
+  .step-2 { background: #faf0d0; }
+  .step-3 { background: #e8f5f3; }
+  .step-4 { background: #e8edf8; }
+  .step-5 { background: #f0e8f8; }
+
+  .step-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* IMPACT */
+  #impact {
+    background: var(--teal);
+    color: white;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #impact::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  #impact .section-tag { color: var(--teal-light); }
+  #impact .section-tag::before { background: var(--teal-light); }
+  #impact .section-heading { color: white; }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin: 3rem 0;
+  }
+
+  .impact-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .impact-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .impact-unit {
+    color: var(--warm-light);
+  }
+
+  .impact-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .impact-tagline {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  /* PROGRAMS */
+  #programs {
+    background: var(--parchment);
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .program-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .program-band {
+    height: 4px;
+  }
+
+  .band-warm { background: var(--warm); }
+  .band-teal { background: var(--teal); }
+  .band-gold { background: var(--gold); }
+
+  .program-body {
+    padding: 1.8rem;
+  }
+
+  .program-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .program-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .program-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .program-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+
+  .program-link:hover { gap: 10px; }
+
+  /* STORY / TESTIMONIAL */
+  #story {
+    background: var(--ink);
+    color: white;
+    overflow: hidden;
+  }
+
+  .story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .story-portrait {
+    position: relative;
+  }
+
+  .story-portrait-box {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: #2a2010;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .story-name-tag {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    background: var(--warm);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .story-text { }
+
+  .story-text .section-tag { color: var(--warm-light); }
+  .story-text .section-tag::before { background: var(--warm-light); }
+  .story-text .section-heading { color: white; }
+
+  .story-pull {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--warm);
+  }
+
+  .story-body {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  #cta {
+    background: var(--parchment);
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .cta-card {
+    padding: 2.5rem 2rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.25s;
+  }
+
+  .cta-card:hover { border-color: var(--warm); }
+
+  .cta-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-warm {
+    background: var(--warm);
+    color: white;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .btn-warm:hover { background: var(--ink); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.7rem 1.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--ink); color: white; }
+
+  .taglines-strip {
+    background: var(--warm-pale);
+    border: 1px solid rgba(200,119,58,0.15);
+    border-radius: 4px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .taglines-strip h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1.5rem;
+  }
+
+  .taglines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .tagline-item {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(200,119,58,0.15);
+  }
+
+  .tagline-item:last-child { border-bottom: none; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    color: white;
+  }
+
+  #contact .section-tag { color: var(--warm-light); }
+  #contact .section-tag::before { background: var(--warm-light); }
+  #contact .section-heading { color: white; }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-info-icon {
+    font-size: 1.2rem;
+    opacity: 0.5;
+    margin-top: 2px;
+  }
+
+  .contact-info-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-info-val {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .form-field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    color: white;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus {
+    border-color: var(--warm);
+  }
+
+  .form-field textarea { resize: vertical; min-height: 100px; }
+
+  .form-field select option { background: #2a2010; }
+
+  /* FOOTER */
+  footer {
+    background: #120e07;
+    color: rgba(255,255,255,0.5);
+    padding: 2rem 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+  }
+
+  .footer-logo span { color: var(--warm); }
+
+  footer p { font-size: 0.78rem; }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--warm); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* IMAGES */
+  .img-cover {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .program-photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .impact-photo-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .impact-photo-item {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .impact-photo-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.75) saturate(0.8);
+    transition: transform 0.4s, filter 0.4s;
+  }
+
+  .impact-photo-item:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.85) saturate(1);
+  }
+
+  .impact-photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0.6rem 0.8rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .problem-image-col {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .problem-image-col img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.6) sepia(0.3);
+  }
+
+  .problem-image-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(10,6,2,0.85));
+  }
+
+  .problem-image-stat {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--warm-light);
+    display: block;
+    line-height: 1;
+  }
+
+  .problem-image-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cta-card-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .problem-grid,
+    .mission-layout,
+    .story-layout,
+    .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .journey-steps { grid-template-columns: 1fr 1fr; }
+    .journey-steps::before { display: none; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .programs-grid,
+    .cta-grid { grid-template-columns: 1fr; }
+    .barriers-list { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Edu<span>Reach</span></a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#journey">A Child's Journey</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#story">Stories</a></li>
+    <li><a href="#cta" class="nav-donate">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-up">Est. 2014 · India's Silent Classrooms</div>
+    <h1 class="hero-headline fade-up delay-1">
+      Every child <em>deserves</em><br>a tomorrow worth<br>dreaming about.
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Millions of children in India wake up each day with no school to go to. EduReach finds them, teaches them, and stays with them — until every door is open.
+    </p>
+    <div class="hero-buttons fade-up delay-3">
+      <a href="#story" class="btn-primary">Meet the Children</a>
+      <a href="#cta" class="btn-secondary">Support Us</a>
+    </div>
+  </div>
+  <div class="hero-right" style="position:relative;overflow:hidden;">
+    <img
+      src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=900&q=80&fit=crop&crop=faces,top"
+      alt="Children eagerly studying in a bright classroom"
+      class="hero-photo"
+      style="position:absolute;inset:0;"
+    >
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(26,18,8,0.15) 0%, rgba(26,18,8,0.55) 100%);"></div>
+    <div class="hero-stat-strip" style="position:relative;z-index:2;">
+      <div class="hero-stat">
+        <span class="hero-stat-num">14K<span class="hero-stat-num" style="font-size:1.2rem;color:rgba(255,255,255,0.5)">+</span></span>
+        <span class="hero-stat-label">Children Reached</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6</span>
+        <span class="hero-stat-label">States</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">260M</span>
+        <span class="hero-stat-label">Still Waiting</span>
+      </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="section-tag">The Reality</div>
+    <h2 class="section-heading reveal">They didn't drop out.<br>The system <em>let them fall.</em></h2>
+
+    <div class="problem-grid">
+      <div class="problem-text">
+        <p>In India, over 260 million children are out of school. Not because they don't want to learn — but because everything around them makes it impossible.</p>
+        <div class="problem-quote">
+          "She walked 6 kilometres to school every day. Then her father lost his job, and she never came back."
+        </div>
+        <p>We don't blame the children. We look at the walls — and we tear them down, one by one.</p>
+      </div>
+
+      <div class="problem-image-col reveal">
+        <img
+          src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=700&q=80&fit=crop&crop=center"
+          alt="Child sitting alone outside, looking away"
+        >
+        <div class="problem-image-overlay">
+          <span class="problem-image-stat">260M</span>
+          <span class="problem-image-stat-label">children out of school globally</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;z-index:0;">
+    <img
+      src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=1400&q=70&fit=crop&crop=bottom"
+      alt=""
+      aria-hidden="true"
+      style="width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0.07;"
+    >
+  </div>
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-heading reveal">We don't build schools.<br>We build <em>belief.</em></h2>
+
+    <div class="mission-layout">
+      <div class="mission-pillars">
+        <div class="pillar reveal">
+          <div class="pillar-num">01</div>
+          <div class="pillar-content">
+            <h3>Reach</h3>
+            <p>We go to children the system has forgotten — into villages, slums, and margins — and we say: we see you, and you matter.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-num">02</div>
+          <div class="pillar-content">
+            <h3>Teach</h3>
+            <p>Learning at their pace, in their language. No shame. No judgment. Just a teacher who believes in them completely.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-num">03</div>
+          <div class="pillar-content">
+            <h3>Stay</h3>
+            <p>We don't leave when it gets hard. We stay until every child is standing on their own — and sometimes longer.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-statement reveal">
+        <blockquote>
+          "EduReach exists because we believe that potential is everywhere, but opportunity is not. We are stubborn enough to close that gap."
+        </blockquote>
+        <p style="font-size:0.88rem;color:var(--ink-soft);line-height:1.7;">Founded in 2014 by educators and community workers, EduReach operates across 6 states with 200+ field volunteers. We are people-first, always.</p>
+        <br>
+        <a href="#cta" class="btn-primary">Our Work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY OF A CHILD -->
+<section id="journey">
+  <div class="section-inner">
+    <div class="journey-header">
+      <div class="section-tag" style="justify-content:center;">Anaya's Story</div>
+      <h2 class="section-heading">The <em>journey</em> of a child</h2>
+      <p style="font-size:0.95rem;color:var(--ink-soft);margin-top:0.5rem;">From the moment we find her, to the moment she finds herself.</p>
+    </div>
+
+    <div class="journey-steps">
+      <div class="journey-step reveal">
+        <div class="step-circle step-1">
+          <svg viewBox="0 0 36 36"><circle cx="18" cy="12" r="6" fill="#c8773a"/><path d="M6 30c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#c8773a" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="step-label">Age 8</div>
+        <div class="step-title">Out of school</div>
+        <div class="step-desc">Father lost work. School stopped making sense.</div>
+      </div>
+
+      <div class="journey-step reveal">
+        <div class="step-circle step-2">
+          <svg viewBox="0 0 36 36"><path d="M18 4L22 14h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z" fill="#b8921a"/></svg>
+        </div>
+        <div class="step-label">Discovery</div>
+        <div class="step-title">EduReach finds her</div>
+        <div class="step-desc">A volunteer knocks. She is not forgotten anymore.</div>
+      </div>
+
+      <div class="journey-step reveal">
+        <div class="step-circle step-3">
+          <svg viewBox="0 0 36 36"><rect x="8" y="8" width="20" height="16" rx="2" fill="#2d7a6e"/><line x1="12" y1="14" x2="24" y2="14" stroke="white" stroke-width="2"/><line x1="12" y1="18" x2="20" y2="18" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div class="step-label">Learning</div>
+        <div class="step-title">Bridge classes begin</div>
+        <div class="step-desc">At her pace. In her mother tongue. No shame.</div>
+      </div>
+
+      <div class="journey-step reveal">
+        <div class="step-circle step-4">
+          <svg viewBox="0 0 36 36"><path d="M18 4 C10 4 4 10 4 18 C4 26 10 32 18 32 C26 32 32 26 32 18" stroke="#4a6bb5" stroke-width="2.5" fill="none" stroke-linecap="round"/><polyline points="14,18 18,22 28,12" stroke="#4a6bb5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="step-label">Re-enrollment</div>
+        <div class="step-title">Back in school</div>
+        <div class="step-desc">She sits in the front row. She raises her hand first.</div>
+      </div>
+
+      <div class="journey-step reveal">
+        <div class="step-circle step-5">
+          <svg viewBox="0 0 36 36"><path d="M18 6 L21 14 L30 14 L23 19 L26 28 L18 23 L10 28 L13 19 L6 14 L15 14 Z" fill="#8b5cf6" opacity="0.8"/></svg>
+        </div>
+        <div class="step-label">Age 14</div>
+        <div class="step-title">She belongs</div>
+        <div class="step-desc">She helps teach younger children. The cycle continues.</div>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:3rem;font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--ink-soft);">"The day she came back, she sat in the front row. That was enough for me." — EduReach Volunteer</p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-inner">
+    <div class="section-tag">Real Numbers</div>
+    <h2 class="section-heading reveal">Numbers are easy.<br><em>These aren't.</em></h2>
+    <p class="reveal" style="font-size:0.95rem;color:rgba(255,255,255,0.6);max-width:500px;margin-top:0.5rem;">Every number here is a name. A village. A dream that almost didn't happen.</p>
+
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <span class="impact-num">14<span class="impact-unit">K+</span></span>
+        <span class="impact-label">Children Reached</span>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-num">87<span class="impact-unit">%</span></span>
+        <span class="impact-label">Stay in school</span>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-num">6</span>
+        <span class="impact-label">States Active</span>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-num">200<span class="impact-unit">+</span></span>
+        <span class="impact-label">Volunteers</span>
+      </div>
+    </div>
+
+    <p class="impact-tagline reveal">"We will keep showing up until every door is open."</p>
+
+    <div class="impact-photo-strip">
+      <div class="impact-photo-item reveal">
+        <img
+          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80&fit=crop&crop=center"
+          alt="Children in a classroom, smiling"
+        >
+        <div class="impact-photo-caption">Bridge Learning Centre, Rajasthan</div>
+      </div>
+      <div class="impact-photo-item reveal">
+        <img
+          src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69799?w=500&q=80&fit=crop&crop=center"
+          alt="Girl reading a book outdoors"
+        >
+        <div class="impact-photo-caption">Field Visit, Uttar Pradesh</div>
+      </div>
+      <div class="impact-photo-item reveal">
+        <img
+          src="https://images.unsplash.com/photo-1620052083046-1bece1d5d38c?w=500&q=80&fit=crop&crop=center"
+          alt="Teacher with students in rural village"
+        >
+        <div class="impact-photo-caption">Community School, Bihar</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-inner">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-heading reveal">Three ways we <em>show up</em></h2>
+
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="program-band band-warm"></div>
+        <img
+          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80&fit=crop&crop=center"
+          alt="Child studying with books"
+          class="program-photo"
+        >
+        <div class="program-body">
+          <div class="program-name">Bridge Learning</div>
+          <p class="program-desc">For children who've fallen behind — we meet them where they are and build up from there. Patient, personal, and powerful.</p>
+          <a href="#contact" class="program-link">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-band band-teal"></div>
+        <img
+          src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80&fit=crop&crop=center"
+          alt="Volunteer on bicycle in rural area"
+          class="program-photo"
+        >
+        <div class="program-body">
+          <div class="program-name">Field Reach</div>
+          <p class="program-desc">Our volunteers go to children. Into villages, into homes, onto dirt roads — because waiting for them to come to us has never worked.</p>
+          <a href="#contact" class="program-link">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-band band-gold"></div>
+        <img
+          src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80&fit=crop&crop=center"
+          alt="Teacher working with students"
+          class="program-photo"
+        >
+        <div class="program-body">
+          <div class="program-name">Teacher Training</div>
+          <p class="program-desc">We train local educators to teach with empathy, not just curriculum. Because how you teach changes everything.</p>
+          <a href="#contact" class="program-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / TESTIMONIAL -->
+<section id="story">
+  <div class="section-inner">
+    <div class="story-layout">
+      <div class="story-portrait">
+        <div class="story-portrait-box">
+          <img
+            src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600&q=80&fit=crop&crop=faces,top"
+            alt="Young girl with a book, looking hopeful"
+            style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"
+          >
+          <div class="story-name-tag">Anaya, age 13 · Bihar</div>
+        </div>
+      </div>
+
+      <div class="story-text">
+        <div class="section-tag">A Real Story</div>
+        <h2 class="section-heading reveal">She almost <em>gave up.</em><br>We almost missed her.</h2>
+
+        <div class="story-pull reveal">
+          "I thought school was for other children. Not for someone like me."
+        </div>
+
+        <p class="story-body reveal">
+          Anaya dropped out at age 9 when her family could no longer afford to keep her enrolled. She spent two years helping at home, convinced that education wasn't meant for her.
+        </p>
+        <p class="story-body reveal" style="margin-top:-0.5rem;">
+          Our volunteer found her during a field visit. Today, Anaya is 13, top of her class, and wants to become a teacher — so she can find the next child who almost gave up.
+        </p>
+
+        <a href="#cta" class="btn-primary reveal">Help Find the Next Anaya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINES -->
+<div style="background:var(--warm-pale);padding:3rem 8%;border-top:1px solid rgba(200,119,58,0.15);border-bottom:1px solid rgba(200,119,58,0.15);">
+  <div style="max-width:900px;margin:0 auto;">
+    <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--warm);margin-bottom:1.5rem;text-align:center;">Words We Live By</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="font-family:var(--serif);font-size:1.1rem;font-style:italic;padding:1rem 1.2rem;background:white;border-left:2px solid var(--warm);border-radius:0 2px 2px 0;">"Every closed door is a future that never happened."</div>
+      <div style="font-family:var(--serif);font-size:1.1rem;font-style:italic;padding:1rem 1.2rem;background:white;border-left:2px solid var(--teal);border-radius:0 2px 2px 0;">"She didn't drop out. She was pushed out."</div>
+      <div style="font-family:var(--serif);font-size:1.1rem;font-style:italic;padding:1rem 1.2rem;background:white;border-left:2px solid var(--gold);border-radius:0 2px 2px 0;">"The smallest act of care is the first step in a very long walk."</div>
+      <div style="font-family:var(--serif);font-size:1.1rem;font-style:italic;padding:1rem 1.2rem;background:white;border-left:2px solid var(--warm);border-radius:0 2px 2px 0;">"We will keep showing up until every door is open."</div>
+    </div>
+    <div style="font-family:var(--serif);font-size:1.2rem;font-style:italic;padding:1rem 1.2rem;background:white;border-left:2px solid var(--ink);border-radius:0 2px 2px 0;margin-top:1rem;text-align:center;">"You don't need to change everything. Just one life."</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="section-tag" style="justify-content:center;">This Is Where You Come In</div>
+    <h2 class="section-heading reveal" style="text-align:center;">Not a donation page.<br>A <em>conversation.</em></h2>
+    <p class="reveal" style="text-align:center;font-size:0.95rem;color:var(--ink-soft);margin-top:0.5rem;">You don't need to change everything. Just one life.</p>
+
+    <div class="cta-grid">
+      <div class="cta-card reveal">
+        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=500&q=80&fit=crop&crop=center" alt="Child smiling with hope" class="cta-card-img">
+        <div class="cta-title">Give</div>
+        <p class="cta-desc">₹500 funds a child's bridge learning for one month. ₹5,000 sponsors a field volunteer for a week. Every rupee is accounted for.</p>
+        <a href="#contact" class="btn-warm">Donate Now</a>
+      </div>
+
+      <div class="cta-card reveal">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=500&q=80&fit=crop&crop=center" alt="Volunteers working together in community" class="cta-card-img">
+        <div class="cta-title">Volunteer</div>
+        <p class="cta-desc">Join 200+ volunteers who go into the field, teach in bridge centres, or support us from their desks. Time is also a gift.</p>
+        <a href="#contact" class="btn-outline">Apply to Volunteer</a>
+      </div>
+
+      <div class="cta-card reveal">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=500&q=80&fit=crop&crop=center" alt="People connecting and sharing" class="cta-card-img">
+        <div class="cta-title">Spread the Word</div>
+        <p class="cta-desc">Share Anaya's story. Talk about EduReach. The most powerful thing you can do is make someone else care.</p>
+        <a href="#story" class="btn-outline">Share a Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Reach Out</div>
+    <h2 class="section-heading reveal">Let's talk about <em>a child</em><br>who needs us.</h2>
+
+    <div class="contact-layout">
+      <div>
+        <p style="font-size:0.95rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:1.5rem;font-weight:300;">Whether you want to partner, volunteer, report a child in need, or simply know more — we want to hear from you. Every message matters.</p>
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <span class="contact-info-icon">📧</span>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">hello@edureach.org.in</div>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <span class="contact-info-icon">📞</span>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-val">+91 98765 43210</div>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <span class="contact-info-icon">📍</span>
+            <div>
+              <div class="contact-info-label">Registered Office</div>
+              <div class="contact-info-val">42 Saraswati Nagar, Pune, Maharashtra — 411001</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Sharma" required>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>I want to</label>
+          <select>
+            <option>Donate to EduReach</option>
+            <option>Volunteer with EduReach</option>
+            <option>Partner or Collaborate</option>
+            <option>Report a child in need</option>
+            <option>Just learn more</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <button type="submit" class="btn-warm" style="align-self:flex-start;padding:0.85rem 2rem;">Send Message →</button>
+        <div id="form-thanks" style="display:none;color:var(--warm-light);font-size:0.9rem;margin-top:0.5rem;">Thank you. We'll be in touch within 48 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Edu<span>Reach</span></div>
+  <p>© 2024 EduReach Foundation. Registered NGO, India. FCRA Approved.</p>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Annual Report</a></li>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Twitter</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    document.getElementById('form-thanks').style.display = 'block';
+    e.target.querySelector('button').textContent = 'Sent ✓';
+    e.target.querySelector('button').style.background = '#2d7a6e';
+  }
+</script>
+</body>
+</html>
